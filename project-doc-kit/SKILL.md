@@ -1,6 +1,6 @@
 ---
 name: project-doc-kit
-description: Use when starting a new project or cleaning up project documentation. Sets up a minimal doc skeleton (plan, spec, tracking & acceptance, MOC) and enforces single-source-of-truth, audience-based files, and a date-change checklist. 開新專案或整理專案文件時使用。
+description: Use when starting a new project, cleaning up or merging existing project docs, or when a project date, deadline or owner changes (e.g. "launch moved to March 29") and every doc that mentions it must be updated. Sets up a minimal doc skeleton (plan, spec, tracking & acceptance, MOC) and enforces single-source-of-truth, audience-based files, and a date-change checklist.
 ---
 
 # Project Doc Kit
@@ -63,6 +63,65 @@ Put new content into an existing file first. Open a new file only when it clearl
 - Confidentiality rules, who knows what
 ```
 
-## 5. Before changing anything
+## 5. Templates for the other three files
+
+Fill only the sections that have content (rule 6). Every file starts with its "Audience:" line.
+
+```markdown
+Audience: management, internal team
+
+# <project>: plan
+
+## 1. Goals
+## 2. Timeline
+| Phase | Start | End | Owner |
+| --- | --- | --- | --- |
+## 3. Roles
+## Changelog
+```
+
+```markdown
+Audience: developers (may include vendors)
+
+# <project>: requirements
+
+## 1. Scope
+## 2. Requirements
+## 3. Interfaces
+## 4. Acceptance standards
+## 5. Schedule
+- See plan §2.
+## Changelog
+```
+
+```markdown
+Audience: internal team
+
+# <project>: tracking and acceptance
+
+## 1. Schedule
+- See plan §2.
+## 2. Observations
+## 3. Decisions
+## 4. Pre-acceptance prep
+| Item | Owner | Due |
+| --- | --- | --- |
+## 5. Test flow
+## 6. Acceptance records
+| Date | Test | Result |
+| --- | --- | --- |
+```
+
+A spec sent to outsiders may need real dates. If so, copy them from the plan and add that spot to the MOC date-change checklist.
+
+## 6. Cleaning up existing docs
+
+1. List every current doc with its audience and what it holds. Show the list to the user before changing anything.
+2. Map each section to one of the four files. Dates and owners go to the plan; to-dos go to the task tracker; status goes to the task tracker.
+3. Where two docs disagree on a date or owner, ask the user which is right. Don't pick one.
+4. Replace repeated dates in the other files with "see plan §X.X". Add any copy that must stay to the MOC date-change checklist.
+5. Propose which old files to archive. Archive only after the user agrees, and record them in the MOC doc index.
+
+## 7. Before changing anything
 
 Ask the user before editing files, exporting PDFs, or syncing to shared drives.
