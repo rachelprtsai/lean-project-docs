@@ -4,7 +4,7 @@
 
 A Claude skill that keeps project documentation lean: four files at most, one source of truth for dates and owners, documents split by audience, and a checklist for date changes.
 
-Changed one date and had to fix it in five places? Projects tend to pile up overlapping documents that repeat the same dates, owners and to-dos, so every change has to be patched in many places. This skill prevents that from the start.
+Changed one date and had to fix it in five places? Projects tend to pile up overlapping documents that repeat the same dates, owners and to-dos, so every change has to be patched in many places. This skill prevents that from the start: each date is written once, in the plan, and any copy you can't avoid goes on a date-change checklist. A date change becomes one edit plus a known list.
 
 ## What it sets up
 
@@ -119,7 +119,7 @@ MIT, see [LICENSE](LICENSE).
 
 project-doc-kit 是一個 Claude 技能（skill），讓專案文件保持精簡：最多四份文件、日期和負責人只寫在一個地方、依讀者分檔，日期異動時有檢查清單可以照著改。
 
-改一個日期，要改五個地方？專案做久了，文件常常越開越多，同一個日期、負責人、待辦重複寫在好幾份裡，改一次就要找好幾個地方。這個技能一開始就避免這件事。
+改一個日期，要改五個地方？專案做久了，文件常常越開越多，同一個日期、負責人、待辦重複寫在好幾份裡，改一次就要找好幾個地方。這個技能一開始就避免這件事：日期只寫在規劃文件一處，真的必須重複的地方列進日期異動檢查清單。改日期就變成改一處，再照清單逐項改。
 
 ### 會建立哪些文件
 
