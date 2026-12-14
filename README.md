@@ -4,7 +4,7 @@
 
 A Claude skill that keeps project documentation lean: four files at most, one source of truth for dates and owners, documents split by audience, and a checklist for date changes.
 
-Projects tend to pile up overlapping documents that repeat the same dates, owners and to-dos, so every change has to be patched in many places. This skill prevents that from the start.
+Changed one date and had to fix it in five places? Projects tend to pile up overlapping documents that repeat the same dates, owners and to-dos, so every change has to be patched in many places. This skill prevents that from the start.
 
 ## What it sets up
 
@@ -25,6 +25,18 @@ And it applies six rules:
 6. **No empty sections:** no placeholder headings.
 
 Task status stays in your task tracker (spreadsheet, issue tracker), not in the documents. Claude asks before it edits files, exports a PDF or syncs to a shared drive.
+
+## How it differs from the product-management plugin
+
+Claude's product-management plugin writes the content of one document at a time: a spec, a roadmap, a stakeholder update. project-doc-kit manages how your documents relate to each other. Use them together: the plugin writes the content, project-doc-kit keeps the documents from contradicting each other.
+
+| | product-management plugin | project-doc-kit |
+| --- | --- | --- |
+| Focus | Content of one doc (spec, roadmap, status update) | How your docs relate to each other |
+| Dates and owners | Each doc writes its own | Written once, in the plan only |
+| When a date moves | Update each doc yourself | Checklist of every place to change |
+| Different readers | One version per message | Separate files; outsiders never see internal notes |
+| Number of docs | Grows with each request | Four at most |
 
 ## Install
 
@@ -107,7 +119,7 @@ MIT, see [LICENSE](LICENSE).
 
 project-doc-kit 是一個 Claude 技能（skill），讓專案文件保持精簡：最多四份文件、日期和負責人只寫在一個地方、依讀者分檔，日期異動時有檢查清單可以照著改。
 
-專案做久了，文件常常越開越多，同一個日期、負責人、待辦重複寫在好幾份裡，改一次就要找好幾個地方。這個技能一開始就避免這件事。
+改一個日期，要改五個地方？專案做久了，文件常常越開越多，同一個日期、負責人、待辦重複寫在好幾份裡，改一次就要找好幾個地方。這個技能一開始就避免這件事。
 
 ### 會建立哪些文件
 
@@ -128,6 +140,18 @@ project-doc-kit 是一個 Claude 技能（skill），讓專案文件保持精簡
 6. **空章節不列：** 沒內容的標題不先預留。
 
 任務狀態只記在任務清單（試算表、issue 系統），文件不寫狀態欄。Claude 要改檔案、匯出 PDF、同步到共用磁碟前，會先問你。
+
+### 和 product-management 外掛的差別
+
+Claude 的 product-management 外掛負責寫單份文件的內容，例如需求說明、roadmap、狀態更新。project-doc-kit 管的是文件和文件之間的關係。兩個可以一起用：外掛寫內容，project-doc-kit 讓文件之間不打架。
+
+| | product-management 外掛 | project-doc-kit |
+| --- | --- | --- |
+| 重點 | 單份文件的內容（需求、roadmap、狀態更新） | 文件之間的關係 |
+| 日期和負責人 | 每份文件各寫各的 | 只寫在規劃文件 |
+| 日期改了 | 自己逐份改 | 有檢查清單列出所有要改的地方 |
+| 不同讀者 | 每則訊息寫一個版本 | 分成不同檔案，外部看不到內部備註 |
+| 文件數量 | 每次要求就多一份 | 最多四份 |
 
 ### 安裝
 
