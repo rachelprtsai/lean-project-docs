@@ -1,4 +1,4 @@
-# project-doc-kit
+# lean-project-docs
 
 **English** | [中文說明](#中文說明)
 
@@ -28,9 +28,9 @@ Task status stays in your task tracker (spreadsheet, issue tracker), not in the 
 
 ## How it differs from the product-management plugin
 
-Claude's product-management plugin writes the content of one document at a time: a spec, a roadmap, a stakeholder update. project-doc-kit manages how your documents relate to each other. Use them together: the plugin writes the content, project-doc-kit keeps the documents from contradicting each other.
+Claude's product-management plugin writes the content of one document at a time: a spec, a roadmap, a stakeholder update. lean-project-docs manages how your documents relate to each other. Use them together: the plugin writes the content, lean-project-docs keeps the documents from contradicting each other.
 
-| | product-management plugin | project-doc-kit |
+| | product-management plugin | lean-project-docs |
 | --- | --- | --- |
 | Focus | Content of one doc (spec, roadmap, status update) | How your docs relate to each other |
 | Dates and owners | Each doc writes its own | Written once, in the plan only |
@@ -45,17 +45,17 @@ Claude's product-management plugin writes the content of one document at a time:
 For all your projects:
 
 ```bash
-git clone https://github.com/rachelprtsai/project-doc-kit.git
+git clone https://github.com/rachelprtsai/lean-project-docs.git
 mkdir -p ~/.claude/skills
-cp -r project-doc-kit/project-doc-kit ~/.claude/skills/
+cp -r lean-project-docs/lean-project-docs ~/.claude/skills/
 ```
 
 For one project only (run inside that project's folder):
 
 ```bash
-git clone https://github.com/rachelprtsai/project-doc-kit.git /tmp/project-doc-kit
+git clone https://github.com/rachelprtsai/lean-project-docs.git /tmp/lean-project-docs
 mkdir -p .claude/skills
-cp -r /tmp/project-doc-kit/project-doc-kit .claude/skills/
+cp -r /tmp/lean-project-docs/lean-project-docs .claude/skills/
 ```
 
 ### Claude Code: Windows (PowerShell)
@@ -63,24 +63,24 @@ cp -r /tmp/project-doc-kit/project-doc-kit .claude/skills/
 For all your projects:
 
 ```powershell
-git clone https://github.com/rachelprtsai/project-doc-kit.git
+git clone https://github.com/rachelprtsai/lean-project-docs.git
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse -Force project-doc-kit\project-doc-kit "$HOME\.claude\skills\"
+Copy-Item -Recurse -Force lean-project-docs\lean-project-docs "$HOME\.claude\skills\"
 ```
 
 For one project only (run inside that project's folder):
 
 ```powershell
-git clone https://github.com/rachelprtsai/project-doc-kit.git "$env:TEMP\project-doc-kit"
+git clone https://github.com/rachelprtsai/lean-project-docs.git "$env:TEMP\lean-project-docs"
 New-Item -ItemType Directory -Force ".claude\skills" | Out-Null
-Copy-Item -Recurse -Force "$env:TEMP\project-doc-kit\project-doc-kit" ".claude\skills\"
+Copy-Item -Recurse -Force "$env:TEMP\lean-project-docs\lean-project-docs" ".claude\skills\"
 ```
 
-After copying, you should have `~/.claude/skills/project-doc-kit/SKILL.md` (or `.claude/skills/project-doc-kit/SKILL.md` in your project). Start a new Claude Code session to pick it up.
+After copying, you should have `~/.claude/skills/lean-project-docs/SKILL.md` (or `.claude/skills/lean-project-docs/SKILL.md` in your project). Start a new Claude Code session to pick it up.
 
 ### Claude app (claude.ai)
 
-1. Download `project-doc-kit.zip` from the [latest release](https://github.com/rachelprtsai/project-doc-kit/releases/latest).
+1. Download `lean-project-docs.zip` from the [latest release](https://github.com/rachelprtsai/lean-project-docs/releases/latest).
 2. In Claude, open **Settings > Capabilities > Skills** and upload the zip as a custom skill.
 
 ## Usage
@@ -88,11 +88,11 @@ After copying, you should have `~/.claude/skills/project-doc-kit/SKILL.md` (or `
 Claude uses the skill when you start a new project or clean up project docs. You can also ask for it by name:
 
 ```text
-Use project-doc-kit to set up the docs for our website redesign project.
+Use lean-project-docs to set up the docs for our website redesign project.
 ```
 
 ```text
-Our launch date moved from 3/15 to 3/29. Use project-doc-kit to update every doc that mentions it.
+Our launch date moved from 3/15 to 3/29. Use lean-project-docs to update every doc that mentions it.
 ```
 
 ## Example
@@ -115,9 +115,9 @@ MIT, see [LICENSE](LICENSE).
 
 ## 中文說明
 
-[English](#project-doc-kit) | **中文說明**
+[English](#lean-project-docs) | **中文說明**
 
-project-doc-kit 是一個 Claude 技能（skill），讓專案文件保持精簡：最多四份文件、日期和負責人只寫在一個地方、依讀者分檔，日期異動時有檢查清單可以照著改。
+lean-project-docs 是一個 Claude 技能（skill），讓專案文件保持精簡：最多四份文件、日期和負責人只寫在一個地方、依讀者分檔，日期異動時有檢查清單可以照著改。
 
 改一個日期，要改五個地方？專案做久了，文件常常越開越多，同一個日期、負責人、待辦重複寫在好幾份裡，改一次就要找好幾個地方。這個技能一開始就避免這件事：日期只寫在規劃文件一處，真的必須重複的地方列進日期異動檢查清單。改日期就變成改一處，再照清單逐項改。
 
@@ -143,9 +143,9 @@ project-doc-kit 是一個 Claude 技能（skill），讓專案文件保持精簡
 
 ### 和 product-management 外掛的差別
 
-Claude 的 product-management 外掛負責寫單份文件的內容，例如需求說明、roadmap、狀態更新。project-doc-kit 管的是文件和文件之間的關係。兩個可以一起用：外掛寫內容，project-doc-kit 讓文件之間不打架。
+Claude 的 product-management 外掛負責寫單份文件的內容，例如需求說明、roadmap、狀態更新。lean-project-docs 管的是文件和文件之間的關係。兩個可以一起用：外掛寫內容，lean-project-docs 讓文件之間不打架。
 
-| | product-management 外掛 | project-doc-kit |
+| | product-management 外掛 | lean-project-docs |
 | --- | --- | --- |
 | 重點 | 單份文件的內容（需求、roadmap、狀態更新） | 文件之間的關係 |
 | 日期和負責人 | 每份文件各寫各的 | 只寫在規劃文件 |
@@ -160,17 +160,17 @@ Claude 的 product-management 外掛負責寫單份文件的內容，例如需�
 所有專案都能用：
 
 ```bash
-git clone https://github.com/rachelprtsai/project-doc-kit.git
+git clone https://github.com/rachelprtsai/lean-project-docs.git
 mkdir -p ~/.claude/skills
-cp -r project-doc-kit/project-doc-kit ~/.claude/skills/
+cp -r lean-project-docs/lean-project-docs ~/.claude/skills/
 ```
 
 只給某個專案用（在該專案資料夾內執行）：
 
 ```bash
-git clone https://github.com/rachelprtsai/project-doc-kit.git /tmp/project-doc-kit
+git clone https://github.com/rachelprtsai/lean-project-docs.git /tmp/lean-project-docs
 mkdir -p .claude/skills
-cp -r /tmp/project-doc-kit/project-doc-kit .claude/skills/
+cp -r /tmp/lean-project-docs/lean-project-docs .claude/skills/
 ```
 
 **Claude Code：Windows（PowerShell）**
@@ -178,24 +178,24 @@ cp -r /tmp/project-doc-kit/project-doc-kit .claude/skills/
 所有專案都能用：
 
 ```powershell
-git clone https://github.com/rachelprtsai/project-doc-kit.git
+git clone https://github.com/rachelprtsai/lean-project-docs.git
 New-Item -ItemType Directory -Force "$HOME\.claude\skills" | Out-Null
-Copy-Item -Recurse -Force project-doc-kit\project-doc-kit "$HOME\.claude\skills\"
+Copy-Item -Recurse -Force lean-project-docs\lean-project-docs "$HOME\.claude\skills\"
 ```
 
 只給某個專案用（在該專案資料夾內執行）：
 
 ```powershell
-git clone https://github.com/rachelprtsai/project-doc-kit.git "$env:TEMP\project-doc-kit"
+git clone https://github.com/rachelprtsai/lean-project-docs.git "$env:TEMP\lean-project-docs"
 New-Item -ItemType Directory -Force ".claude\skills" | Out-Null
-Copy-Item -Recurse -Force "$env:TEMP\project-doc-kit\project-doc-kit" ".claude\skills\"
+Copy-Item -Recurse -Force "$env:TEMP\lean-project-docs\lean-project-docs" ".claude\skills\"
 ```
 
-複製完應該會看到 `~/.claude/skills/project-doc-kit/SKILL.md`（或專案內的 `.claude/skills/project-doc-kit/SKILL.md`）。開一個新的 Claude Code 對話就會載入。
+複製完應該會看到 `~/.claude/skills/lean-project-docs/SKILL.md`（或專案內的 `.claude/skills/lean-project-docs/SKILL.md`）。開一個新的 Claude Code 對話就會載入。
 
 **Claude 網頁版／App（claude.ai）**
 
-1. 到 [最新 release](https://github.com/rachelprtsai/project-doc-kit/releases/latest) 下載 `project-doc-kit.zip`。
+1. 到 [最新 release](https://github.com/rachelprtsai/lean-project-docs/releases/latest) 下載 `lean-project-docs.zip`。
 2. 在 Claude 開啟 **設定 > 功能（Capabilities）> 技能（Skills）**，把 zip 上傳為自訂技能。
 
 ### 使用方式
@@ -203,11 +203,11 @@ Copy-Item -Recurse -Force "$env:TEMP\project-doc-kit\project-doc-kit" ".claude\s
 開新專案或整理專案文件時，Claude 會自動用這個技能。也可以直接點名：
 
 ```text
-用 project-doc-kit 幫「官網改版」專案建立文件骨架。
+用 lean-project-docs 幫「官網改版」專案建立文件骨架。
 ```
 
 ```text
-上線日從 3/15 改到 3/29，用 project-doc-kit 幫我把提到這個日期的文件都改好。
+上線日從 3/15 改到 3/29，用 lean-project-docs 幫我把提到這個日期的文件都改好。
 ```
 
 ### 範例

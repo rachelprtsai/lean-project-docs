@@ -1,9 +1,9 @@
 ---
-name: project-doc-kit
+name: lean-project-docs
 description: Use when starting a new project, cleaning up or merging existing project docs, or when a project date, deadline or owner changes (e.g. "launch moved to March 29") and every doc that mentions it must be updated. Sets up a minimal doc skeleton (plan, spec, tracking & acceptance, MOC) and enforces single-source-of-truth, audience-based files, and a date-change checklist.
 ---
 
-# Project Doc Kit
+# Lean Project Docs
 
 Keep project documentation small, consistent, and safe to share.
 Reply in the user's language. Keep sentences short; use bullet points.
