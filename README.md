@@ -8,7 +8,7 @@ lean-project-docs 是一個 Claude 技能(skill)，讓專案文件保持精簡�
 
 ## 影片說明(約 2 分鐘，中文語音、中英字幕)
 
-https://github.com/user-attachments/assets/36ca0f5c-5efe-4b36-a3ca-146f653328d8
+https://github.com/user-attachments/assets/2859eee6-4a43-479f-8c4d-96538cc525cf
 
 看不到播放器時，可以[開啟影片檔](docs/video/lean-project-docs-zh.mp4)。影片語音由 [ElevenLabs](https://elevenlabs.io) 生成，音色為 Yu。MIT 授權不包含影片中的語音。
 
@@ -141,7 +141,7 @@ Changed one date and had to fix it in five places? Projects tend to pile up over
 
 ### Video (about 2 minutes, Chinese narration, Chinese and English subtitles)
 
-https://github.com/user-attachments/assets/36ca0f5c-5efe-4b36-a3ca-146f653328d8
+https://github.com/user-attachments/assets/2859eee6-4a43-479f-8c4d-96538cc525cf
 
 If the player does not show, [open the video file](docs/video/lean-project-docs-zh.mp4). Narration generated with [ElevenLabs](https://elevenlabs.io), voice: Yu. The MIT License does not cover the narration audio.
 
