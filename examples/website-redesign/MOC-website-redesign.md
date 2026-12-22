@@ -5,11 +5,11 @@ Audience: project owner only (do not share)
 ## Documents
 Three shared files, because the vendor needs the spec on its own. This MOC is private and not counted.
 
-| Doc | Purpose | Audience | Location |
-| --- | --- | --- | --- |
-| website-redesign-plan.md | Goals, timeline, roles | Management, internal team | This folder |
-| website-redesign-spec.md | Requirements and acceptance standards | Developers, vendor | This folder |
-| website-redesign-tracking.md | Progress, observations, acceptance records | Internal team | This folder |
+| Doc | Purpose | Audience | Depends on | Location |
+| --- | --- | --- | --- | --- |
+| website-redesign-plan.md | Goals, timeline, roles | Management, internal team | None (source for dates and owners) | This folder |
+| website-redesign-spec.md | Requirements and acceptance standards | Developers, vendor | Plan §2 (schedule) | This folder |
+| website-redesign-tracking.md | Progress, observations, acceptance records | Internal team | Plan §2 (schedule), spec §3 (acceptance standards) | This folder |
 
 ## Progress & records
 - Task tracker: team spreadsheet, "Website redesign" tab (single source of task status)

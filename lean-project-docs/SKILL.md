@@ -1,6 +1,6 @@
 ---
 name: lean-project-docs
-description: Use when starting a new project, cleaning up or merging existing project docs, or when a project date, deadline or owner changes (e.g. "launch moved to March 29") and every doc that mentions it must be updated. Sets up 1 to 3 shared docs depending on project size (plan, spec, tracking & acceptance) plus a private MOC note for the owner, and enforces single-source-of-truth, audience-based files, and a date-change checklist.
+description: Use when starting a new project, cleaning up or merging existing project docs, or when a project date, deadline, owner or requirement changes (e.g. "launch moved to March 29") and every related doc must be updated. Sets up 1 to 3 shared docs depending on project size (plan, spec, tracking & acceptance) plus a private MOC note for the owner, and enforces single-source-of-truth, audience-based files, a doc dependency table, and a change workflow (impact list, one-pass update, cross-check).
 ---
 
 # Lean Project Docs
@@ -22,7 +22,7 @@ Pick the number of shared files by project size. Suggest one, say why, and let t
 - When splitting, move the sections; don't copy them. Then update the MOC doc index and date-change checklist.
 - In a one-file project, "the plan" in the rules below means `<project>.md`.
 
-**The MOC is always kept and is not counted in the 1 to 3 files.** `MOC-<project>.md` is the owner's own entry note: doc index, date-change checklist, private notes. Never share, export or sync it with the shared files, and never link to it from them.
+**The MOC is always kept and is not counted in the 1 to 3 files.** `MOC-<project>.md` is the owner's own entry note: doc index with dependencies, date-change checklist, private notes. Never share, export or sync it with the shared files, and never link to it from them.
 
 Put new content into an existing file first. Open a new file only when it clearly does not fit.
 
@@ -46,17 +46,20 @@ Put new content into an existing file first. Open a new file only when it clearl
 5. **Ask before creating a new file** – Can it go into a section of an existing shared file? Only if not, create it and register it in the MOC doc index.
 6. **No empty sections** – Don't add placeholder headings with no content.
 
-## 3. When a date or owner changes
+## 3. When something changes
 
-1. Update the plan first.
-2. Walk through the MOC date-change checklist and update every listed location.
-3. Update planned start/end dates and notes in the task tracker.
-4. Add one changelog line to each changed doc.
-5. Re-open each file before editing (avoids overwriting with a stale copy from an open editor).
+Use this for a date, owner, requirement, version or feature name. Related docs are updated together in one conversation, not one conversation per file.
+
+1. **List the impact first.** Read the MOC doc index ("Depends on" column) and, for dates and owners, the date-change checklist. Search the project docs for the old value. Show the user which files and sections will change, and wait for their OK. Read only the related docs, not the whole project.
+2. **Update the source of truth first.** Dates and owners: the plan. Requirements: the spec (or the plan or `<project>.md` when there is no spec).
+3. **Update every related doc in the same pass.** Re-open each file just before editing (avoids overwriting with a stale copy from an open editor). Update planned dates and notes in the task tracker too. Add one changelog line to each changed doc.
+4. **Cross-check at the end.** Search again for the old value, then compare dates, versions, field names, feature names and "see plan §X.X" references across the docs. Report anything that still disagrees. Old values in changelogs are history; leave them.
+
+If requirements contradict each other or the structure needs to change, stop and settle that with the user before editing.
 
 ## 4. MOC template
 
-List only the files the project has.
+List only the files the project has. "Depends on" names the docs (and sections) a file takes its facts from, so when one changes you can see which others to check. Keep it to one short line per doc.
 
 ```markdown
 Audience: project owner only (do not share)
@@ -64,8 +67,8 @@ Audience: project owner only (do not share)
 # MOC-<project>
 
 ## Documents
-| Doc | Purpose | Audience | Location |
-| --- | --- | --- | --- |
+| Doc | Purpose | Audience | Depends on | Location |
+| --- | --- | --- | --- | --- |
 
 ## Progress & records
 - Task tracker: <link> (single source of task status)
