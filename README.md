@@ -2,18 +2,29 @@
 
 **English** | [中文說明](#中文說明)
 
-A Claude skill that keeps project documentation lean: four files at most, one source of truth for dates and owners, documents split by audience, and a checklist for date changes.
+A Claude skill that keeps project documentation lean: one to three shared files depending on project size, one source of truth for dates and owners, documents split by audience, and a checklist for date changes.
 
 Changed one date and had to fix it in five places? Projects tend to pile up overlapping documents that repeat the same dates, owners and to-dos, so every change has to be patched in many places. This skill prevents that from the start: each date is written once, in the plan, and any copy you can't avoid goes on a date-change checklist. A date change becomes one edit plus a known list.
 
 ## What it sets up
 
+One to three shared files, depending on project size:
+
+| Shared files | Use when | Files |
+| --- | --- | --- |
+| 1 | Small project, one person or one audience | `<project>.md` |
+| 2 | Has a schedule and several owners | `<project>-plan.md` (requirements included) + `<project>-tracking.md` |
+| 3 | Developers or vendors need the requirements on their own | `<project>-plan.md` + `<project>-spec.md` + `<project>-tracking.md` |
+
+What each shared file holds when there are two or three:
+
 | File | Audience | Single source of truth for |
 | --- | --- | --- |
-| `MOC-<project>.md` | Owner only | Doc index, date-change checklist, private notes |
-| `<project>-plan.md` | Management, internal team | All dates and owners |
+| `<project>-plan.md` | Management, internal team | All dates and owners; requirements too when there is no spec |
 | `<project>-spec.md` | Developers (may include vendors) | Requirements and acceptance standards |
 | `<project>-tracking.md` | Internal executors | Progress, observations, acceptance results |
+
+Plus one private note, `MOC-<project>.md`: your own entry point with the doc index, the date-change checklist and private notes. It is never shared and does not count toward the one to three files.
 
 And it applies six rules:
 
@@ -21,7 +32,7 @@ And it applies six rules:
 2. **Split by audience:** every doc starts with an "Audience:" line; docs for outsiders never mention internal arrangements.
 3. **No to-dos in documents:** action items go to your task tracker; docs keep only observations and decisions.
 4. **One line per revision:** the changelog records only which decision changed.
-5. **Ask before creating a new file:** new content goes into the existing four first.
+5. **Ask before creating a new file:** new content goes into the existing shared files first.
 6. **No empty sections:** no placeholder headings.
 
 Task status stays in your task tracker (spreadsheet, issue tracker), not in the documents. Claude asks before it edits files, exports a PDF or syncs to a shared drive.
@@ -36,7 +47,7 @@ Claude's product-management plugin writes the content of one document at a time:
 | Dates and owners | Each doc writes its own | Written once, in the plan only |
 | When a date moves | Update each doc yourself | Checklist of every place to change |
 | Different readers | One version per message | Separate files; outsiders never see internal notes |
-| Number of docs | Grows with each request | Four at most |
+| Number of docs | Grows with each request | One to three shared files, plus your private MOC |
 
 ## Install
 
@@ -97,11 +108,11 @@ Our launch date moved from 3/15 to 3/29. Use lean-project-docs to update every d
 
 ## Example
 
-A small example project, written the way the skill lays it out, is in [`examples/website-redesign/`](examples/website-redesign/):
+A small example project with three shared files and a MOC, written the way the skill lays it out, is in [`examples/website-redesign/`](examples/website-redesign/):
 
 ```text
 website-redesign/
-├── MOC-website-redesign.md        # owner only: doc index, date-change checklist
+├── MOC-website-redesign.md        # private, not shared or counted: doc index, date-change checklist
 ├── website-redesign-plan.md       # the only place dates and owners are written
 ├── website-redesign-spec.md       # for developers and vendors
 └── website-redesign-tracking.md   # progress, observations, acceptance records
@@ -117,18 +128,29 @@ MIT, see [LICENSE](LICENSE).
 
 [English](#lean-project-docs) | **中文說明**
 
-lean-project-docs 是一個 Claude 技能（skill），讓專案文件保持精簡：最多四份文件、日期和負責人只寫在一個地方、依讀者分檔，日期異動時有檢查清單可以照著改。
+lean-project-docs 是一個 Claude 技能（skill），讓專案文件保持精簡：共用文件依專案大小 1 到 3 份、日期和負責人只寫在一個地方、依讀者分檔，日期異動時有檢查清單可以照著改。
 
 改一個日期，要改五個地方？專案做久了，文件常常越開越多，同一個日期、負責人、待辦重複寫在好幾份裡，改一次就要找好幾個地方。這個技能一開始就避免這件事：日期只寫在規劃文件一處，真的必須重複的地方列進日期異動檢查清單。改日期就變成改一處，再照清單逐項改。
 
 ### 會建立哪些文件
 
+共用文件依專案大小 1 到 3 份：
+
+| 份數 | 適用情況 | 檔案 |
+| --- | --- | --- |
+| 1 份 | 小專案，一個人做或只有一種讀者 | `<專案>.md` |
+| 2 份 | 有時程，負責人不只一位 | `<專案>-plan.md`（需求寫在這裡）＋ `<專案>-tracking.md` |
+| 3 份 | 需求要單獨給開發者或廠商 | `<專案>-plan.md` ＋ `<專案>-spec.md` ＋ `<專案>-tracking.md` |
+
+2 份或 3 份時，每份文件的內容：
+
 | 檔案 | 讀者 | 唯一來源 |
 | --- | --- | --- |
-| `MOC-<專案>.md` | 只有自己 | 文件表、日期異動檢查清單、內部筆記 |
-| `<專案>-plan.md`（規劃） | 主管、內部 | 所有日期和負責人 |
+| `<專案>-plan.md`（規劃） | 主管、內部 | 所有日期和負責人；沒有 spec 時也包含需求 |
 | `<專案>-spec.md`（需求說明書） | 開發者（可含外部廠商） | 需求和驗收標準 |
 | `<專案>-tracking.md`（追蹤與驗收） | 內部執行者 | 進度、觀察、驗收結果 |
+
+另外有一份私人筆記 `MOC-<專案>.md`：你自己的筆記入口，放文件表、日期異動檢查清單、私人筆記。MOC 不分享，也不算在 1 到 3 份裡。
 
 六條規則：
 
@@ -136,7 +158,7 @@ lean-project-docs 是一個 Claude 技能（skill），讓專案文件保持精�
 2. **依讀者分檔：** 每份文件第一行寫「閱覽對象：…」，給外部的文件不提內部安排。
 3. **待辦不進文件：** 要有人動作的事放任務清單，文件只留觀察和決定。
 4. **修訂紀錄一行一版：** 只寫改了哪個決定。
-5. **開新檔前先問：** 新內容先放進現有四份文件。
+5. **開新檔前先問：** 新內容先放進現有的共用文件。
 6. **空章節不列：** 沒內容的標題不先預留。
 
 任務狀態只記在任務清單（試算表、issue 系統），文件不寫狀態欄。Claude 要改檔案、匯出 PDF、同步到共用磁碟前，會先問你。
@@ -151,7 +173,7 @@ Claude 的 product-management 外掛負責寫單份文件的內容，例如需�
 | 日期和負責人 | 每份文件各寫各的 | 只寫在規劃文件 |
 | 日期改了 | 自己逐份改 | 有檢查清單列出所有要改的地方 |
 | 不同讀者 | 每則訊息寫一個版本 | 分成不同檔案，外部看不到內部備註 |
-| 文件數量 | 每次要求就多一份 | 最多四份 |
+| 文件數量 | 每次要求就多一份 | 共用文件 1 到 3 份，另加自己的 MOC |
 
 ### 安裝
 
@@ -212,7 +234,7 @@ Copy-Item -Recurse -Force "$env:TEMP\lean-project-docs\lean-project-docs" ".clau
 
 ### 範例
 
-範例專案在 [`examples/website-redesign/`](examples/website-redesign/)，照技能的規則寫成四份文件。
+範例專案在 [`examples/website-redesign/`](examples/website-redesign/)，照技能的規則寫成 3 份共用文件，加上一份不分享的 MOC。
 
 ### 授權
 

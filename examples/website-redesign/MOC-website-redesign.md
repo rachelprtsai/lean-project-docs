@@ -1,8 +1,10 @@
-Audience: project owner only
+Audience: project owner only (do not share)
 
 # MOC-website-redesign
 
 ## Documents
+Three shared files, because the vendor needs the spec on its own. This MOC is private and not counted.
+
 | Doc | Purpose | Audience | Location |
 | --- | --- | --- | --- |
 | website-redesign-plan.md | Goals, timeline, roles | Management, internal team | This folder |
@@ -15,8 +17,8 @@ Audience: project owner only
 
 ## Date-change checklist
 - Plan: timeline, Gantt chart, roles
-- Spec: §4 project schedule (refers to plan §2), acceptance date
-- Tracking: Gantt chart, pre-acceptance prep, test flow
+- Spec: §4 schedule (refers to plan §2; check any dates copied for the vendor)
+- Tracking: §4 pre-acceptance prep
 - Task tracker: planned start/end, notes
 
 ## Private notes
